@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>مسبحة إلكترونية مزخرفة مع ساعة وأدعية</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Amiri&family=Cairo:wght@600&display=swap');
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      color: #3a3a3a;
+      text-align: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    #clock {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 80px;
+      font-weight: 900;
+      color: #1a535c;
+      text-shadow: 0 0 10px #1a535c88;
+      margin-bottom: 50px;
+      user-select: none;
+    }
+    #adhkar-container {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 450px;
+      margin: 0 auto 40px;
+      padding: 30px 25px;
+      font-size: 28px;
+      font-family: 'Amiri', serif;
+      color: #065f46;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 1.2px;
+      user-select: none;
+    }
+    #dhikr {
+      font-size: 26px;
+      font-weight: 700;
+      color: #065f46;
+      margin-bottom: 15px;
+      user-select: none;
+      text-shadow: 1px 1px 3px #a7f3d0;
+    }
+    #counter {
+      font-size: 36px;
+      font-weight: 600;
+      color: #115e59;
+      margin-bottom: 40px;
+      text-shadow: 0 0 7px #115e5988;
+      user-select: none;
+    }
+    button {
+      font-family: 'Cairo', sans-serif;
+      font-size: 22px;
+      padding: 14px 30px;
+      margin: 10px 15px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(45deg, #16a34a, #4ade80);
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 5px 15px rgba(22,163,74,0.5);
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+    button:hover {
+      background: linear-gradient(45deg, #059669, #22c55e);
+      box-shadow: 0 7px 20px rgba(5,150,105,0.7);
+      transform: scale(1.05);
+    }
+    #dua {
+      margin-top: 40px;
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      color: #065f46;
+      background: #d1fae5;
+      border-radius: 15px;
+      padding: 20px 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 8px 25px rgba(6,95,70,0.3);
+      user-select: none;
+      min-height: 70px;
+      letter-spacing: 1.1px;
+      font-weight: 600;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="clock">00:00:00</div>
+
+  <div id="dhikr">اضغط على زر التسبيح لبدء الذكر</div>
+
+  <div id="counter">عدد التسبيحات: 0</div>
+
+  <button id="tasbihBtn">تسبيح</button>
+  <button id="resetBtn">إعادة التعيين</button>
+
+  <div id="dua">اللهم اجعلنا من الذين يستمعون القول فيتبعون أحسنه</div>
+
+  <script>
+    // تحديث الساعة كل ثانية
+    function updateClock() {
+      const clock = document.getElementById('clock');
+      const now = new Date();
+      let h = now.getHours().toString().padStart(2, '0');
+      let m = now.getMinutes().toString().padStart(2, '0');
+      let s = now.getSeconds().toString().padStart(2, '0');
+      clock.textContent = `${h}:${m}:${s}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // الأذكار
+    const adhkar = [
+      "سبحان الله",
+      "الحمد لله",
+      "الله أكبر",
+      "لا إله إلا الله"
+    ];
+
+    // الأدعية التي ستظهر كل 5 ثواني
+    const duas = [
+      "اللهم اجعلنا من الذين يستمعون القول فيتبعون أحسنه",
+      "اللهم ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار",
+      "اللهم اجعلنا هداة مهتدين غير ضالين ولا مضلين",
+      "ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة",
+      "اللهم اجعل أعمالنا خالصة لوجهك الكريم"
+    ];
+
+    let currentDhikrIndex = 0;
+    let count = 0;
+
+    const dhikrDiv = document.getElementById('dhikr');
+    const counterDiv = document.getElementById('counter');
+    const tasbihBtn = document.getElementById('tasbihBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const duaDiv = document.getElementById('dua');
+
+    tasbihBtn.addEventListener('click', () => {
+      count++;
+      counterDiv.textContent = `عدد التسبيحات: ${count}`;
+
+      // عرض الذكر الحالي
+      dhikrDiv.textContent = adhkar[currentDhikrIndex];
+
+      // التنقل للذكر التالي
+      currentDhikrIndex = (currentDhikrIndex + 1) % adhkar.length;
+    });
+
+    resetBtn.addEventListener('click', () => {
+      count = 0;
+      currentDhikrIndex = 0;
+      counterDiv.textContent = `عدد التسبيحات: ${count}`;
+      dhikrDiv.textContent = "اضغط على زر التسبيح لبدء الذكر";
+    });
+
+    // تغيير الدعاء كل 5 ثواني
+    let currentDuaIndex = 0;
+    setInterval(() => {
+      duaDiv.textContent = duas[currentDuaIndex];
+      currentDuaIndex = (currentDuaIndex + 1) % duas.length;
+    }, 5000);
+
+  </script>
+
+</body>
+</html>
